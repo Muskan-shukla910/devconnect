@@ -3,19 +3,17 @@ const express=require("express");
 const app=express();  
 // request handler
 
-// app.use("/",(req,res)=>{
-//     res.send("Hello from the server");
-// });
-app.get("/user",(req,res)=>{
-    res.send("Hello");
+app.get(/.*fly$/,(req,res)=>{
+    res.send({firstname:"Akshay Saini"});
+})
+app.get(/sb/,(req,res)=>{
+    res.send({firstname:"Akshay Saini"});
 });
-app.post("/user",(req,res)=>{
-    console.log("data saved");
-    res.send("Data saved successfully !");
+app.get("/user/:userId/:name/:pass",(req,res)=>{
+    console.log(req.params);
+    res.send({firstname:"Akshay Saini"});
 });
-app.delete("/user",(req,res)=>{
-    res.send("User deleted successfully ");
-});
+
 
 const PORT=3000;
 app.listen(PORT,()=>{
