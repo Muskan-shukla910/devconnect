@@ -34,4 +34,30 @@ dofference between carat and tilde (^ and ~)
 
 
 Day 2---------------------------------------------------------------
+never send two response from the same url this will show an error (Cannot set headers after they are sent to the client)
+because when we sent request then TCP/IP connection made and server sends the response then res-req  connection is breaked. that's why we cannot send another response for the same url
 
+
+this app.use () handles all type of requests whether it is post get delete update
+this is actually known as middleware
+app.use("/",(req,res,next)=>{
+    console.log("Handling the route user !!");
+    res.send("Handling / route");
+});
+
+
+when a requests comes to expres.js server the job of expres.js server os go one by one goes from top to bottom to all the handlers and try to send the response back if it does not find matching url it just hangs up
+
+
+suppose you are sending a request on expres server it will go one by one and checks all methods whatever is mathcing overthere it will check if it finds his matching it will go and call the function and it will keep on going one after other route handlers and middleware till it reaches a function which actually sends the response actually that function will known as request handler and all of the function that gone through the it is known and middleware 
+it checks the all functions and the response back if any of them sending response back and it will no go further 
+
+
+read more middleware ? why do we need it 
+how expresjs basically handles behind the scene
+diffrence between app.use and app.all
+write dummy auth middleware for admin.
+write dummy user middleware for user routes,expect /user/login (without watching)
+make a commit writing auth and user middleware
+error Handling using app.use("/",(err,req,res,next)=>{});
+pushed on github then code 
