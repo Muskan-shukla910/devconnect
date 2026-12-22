@@ -53,11 +53,4 @@ suppose you are sending a request on expres server it will go one by one and che
 it checks the all functions and the response back if any of them sending response back and it will no go further 
 
 
-read more middleware ? why do we need it 
-how expresjs basically handles behind the scene
-diffrence between app.use and app.all
-write dummy auth middleware for admin.
-write dummy user middleware for user routes,expect /user/login (without watching)
-make a commit writing auth and user middleware
-error Handling using app.use("/",(err,req,res,next)=>{});
-pushed on github then code 
+
