@@ -11,3 +11,29 @@ what is diffrnce between package.json and package.lock.son and should I push the
 
 order of routes matters a lot
 write logic to handle GET POST DELETE PATCH UPDATE
+read more middleware ? why do we need it 
+how expresjs basically handles behind the scene
+diffrence between app.use and app.all
+write dummy auth middleware for admin.
+write dummy user middleware for user routes,expect /user/login (without watching)
+make a commit writing auth and user middleware
+error Handling using app.use("/",(err,req,res,next)=>{});
+pushed on github then code 
+
+============================================================
+# day 10
+create a user Schema 
+# important thing
+first of all connect to your database then listen onto the server
+once you db connected then you should app.listen onto the server
+create a free clustur on mongodb atlus
+install mongoose library
+connect your application to the Database "Connection-url"/devetinder
+Call the connectDb function and connect to the database before starting application on 7777
+create a UserSchema and UserModel
+create POST/signup API to add data to the database
+Push some documents using API calls from postman
+Error Handling using try,catch
+
+# =========== day11===========================
+diffrence between js object and json
