@@ -37,3 +37,4 @@ Error Handling using try,catch
 
 # =========== day11===========================
 diffrence between js object and json
+add the express.json middlware to your app make your signup api dynmic to recieve data from the end user

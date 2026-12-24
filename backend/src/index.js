@@ -4,14 +4,15 @@ const express = require("express");
 const {User}=require("./models/user");
 const app = express();
 const { connectDb } = require("../src/config/database");
+
+// middleware for read json 
+app.use(express.json());
 app.post("/signup",async(req,res)=>{
-     //creating new instance of User in User model
-    const user1=new User({
-        firstName:"Muskan",
-        lastName:"Shukla",
-        email:"shukla@gmail.com",
-        password:"shukla@123",
-    });
+    console.log(req.body);
+    const {firstName,lastName,Password,email}=req.body;
+    console.log(firstName);
+    // creating new instance of User in User model
+    const user=new User(req.body);
    try {
     // when i save this new document was collected into the user collection devconect db
     await user1.save();
