@@ -38,3 +38,11 @@ Error Handling using try,catch
 # =========== day11===========================
 diffrence between js object and json
 add the express.json middlware to your app make your signup api dynmic to recieve data from the end user
+make the signup api dynmic to receive data from the end user
+User.findOne with duplicate email ids, which object returned
+API- Get user by email
+API-Feed API - GET/feed -get all the users from the database
+API- Get user by ID
+Create a delete user API
+API- update a user
+Explore the mongoose Documentation for Model methods
