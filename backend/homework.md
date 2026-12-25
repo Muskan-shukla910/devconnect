@@ -46,3 +46,13 @@ API- Get user by ID
 Create a delete user API
 API- update a user
 Explore the mongoose Documentation for Model methods
+what are the options in Model.findOneAndUpdate method,explore more about it
+API- update the user with email id
+
+
+
+Explore Schema Types options
+add require min max default lowercase trim 
+create a custiom validate function for gender
+Improve the db shecma-put all appropriate validations on each feild in Shema
+Add timestamps to the userShema
