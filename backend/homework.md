@@ -56,3 +56,7 @@ add require min max default lowercase trim
 create a custiom validate function for gender
 Improve the db shecma-put all appropriate validations on each feild in Shema
 Add timestamps to the userShema
+add api level validation on Patch request & Signup post api
+Add API validation for each field 
+never trust on req.body
+

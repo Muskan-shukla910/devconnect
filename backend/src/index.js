@@ -4,20 +4,54 @@ const express = require("express");
 const { User } = require("./models/user");
 const app = express();
 const { connectDb } = require("../src/config/database");
-
+const {validateSignupData}=require("./utils/validate");
+const bcrypt = require("bcrypt");
 // middleware for read json 
 app.use(express.json());
 app.post("/signup", async (req, res) => {
+    const {firstName,lastName,email,password}=req.body;
+    console.log("Helper received:", JSON.stringify(email), typeof email);
+
     console.log(req.body);
-    // creating new instance of User in User model
-    const user = new User(req.body);
     try {
+        // validate user
+         validateSignupData(req); 
+     // creating new instance of User in User model
+      // hash password
+      const hashedPassword=await bcrypt.hash(password,10);
+      console.log(hashedPassword);
+    const user = new User({
+        firstName:firstName,
+        lastName:lastName,
+        email:email,
+        password:hashedPassword,
+    });
         // when i save this new document was collected into the user collection devconect db
         await user.save();
-        res.send("User created sucessfullly");
+        res.send("User created sucessfullly",user);
     } catch (error) {
-        res.status(500).send("Error while saving the user" + error.message);
+        res.status(500).send("Error : " + error.message);
     }
+});
+
+app.post("/login",async(req,res)=>{
+ const {email,password}=req.body;
+    try {
+    // find user 
+    const user=await User.findOne({email:email});
+    // compare password
+    const confirmPassword=await bcrypt.compare(password,user.password);
+    if(confirmPassword){
+        res.status(200).send("login sucessfull !!!");
+    }
+    else{
+        res.status(401).send("Invalid credentials")
+    }
+    } catch (error) {
+        res.status(500).send("Error : "+error.message);
+    }
+    
+
 });
 app.get("/user", async (req, res) => {
     const email = req.body.email;
@@ -59,16 +93,30 @@ app.patch("/user", async (req, res) => {
     const userId = req.body.userId;
     const data = req.body;
     try {
-        const beforeDocument = await User.findByIdAndUpdate(userId, data,
+        const ALLOWED_UPDATES = ["userId","about", "profileURL", "firstName", "skills","password"];
+        const isUpdateAllowed =Object.keys(data).every((k) => {
+            return ALLOWED_UPDATES.includes(k)
+        });
+        if (!isUpdateAllowed) {
+            throw new Error("update not allowed");
+        }
+        if (data?.skills.length > 10) {
+            throw new Error("skills cannot be more than three");
+        }
+        const updatedDocument = await User.findByIdAndUpdate(userId, data,
             {
                 returnDocument: "after",
                 runValidators: true
             },
         );
-        console.log(beforeDocument);
-        res.send(beforeDocument);
+        // console.log(updatedDocument);..
+        if(!updatedDocument){
+            res.send("User not found !!");
+        }
+        res.send(updatedDocument);
     } catch (error) {
-        res.send("there is problem while updating", error.message);
+        console.log(error);
+        res.status(400).send(error.message);
     }
 });
 
