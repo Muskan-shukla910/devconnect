@@ -60,3 +60,20 @@ add api level validation on Patch request & Signup post api
 Add API validation for each field 
 never trust on req.body
 
+validate data in SIgnUp API
+Install bcrpyt package
+create password Hash using bcrpyt and save user using encrpted password
+Createa login API
+compare password and throw an errors if email or password is invalid
+
+install cookie parser
+just send a dummy cookie to the user 
+create get/profile  API and check if you get the cookie back
+install jsonWebToken
+In login API, after email and password validation, create a JWT token and sent it to user 
+read the cookies inside your profile API and find the logged in user
+create userSchema method to get JWT
+create userShema method to compare password(password)
+
+
+
